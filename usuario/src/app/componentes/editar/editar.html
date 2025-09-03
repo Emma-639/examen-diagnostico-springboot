@@ -1,0 +1,61 @@
+<h2>Editar Usuario</h2>
+
+<form [formGroup]="form" (ngSubmit)="actualizar()">
+  <label>Nombre:</label>
+  <input formControlName="nombre" />
+  <div *ngIf="form.get('nombre')?.errors?.['nombreInvalido'] && form.get('nombre')?.touched">
+    <small>Solo letras</small>
+  </div>
+  <div *ngIf="form.get('nombre')?.errors?.['required'] && form.get('nombre')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <label>Apellido Paterno:</label>
+  <input formControlName="apellidoPaterno" />
+  <div *ngIf="form.get('apellidoPaterno')?.errors?.['apellidoInvalido'] && form.get('apellidoPaterno')?.touched">
+    <small>Solo letras</small>
+  </div>
+  <div *ngIf="form.get('apellidoPaterno')?.errors?.['required'] && form.get('apellidoPaterno')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <label>Apellido Materno:</label>
+  <input formControlName="apellidoMaterno" />
+  <div *ngIf="form.get('apellidoMaterno')?.errors?.['apellidoInvalido'] && form.get('apellidoMaterno')?.touched">
+    <small>Solo letras</small>
+  </div>
+  <div *ngIf="form.get('apellidoMaterno')?.errors?.['required'] && form.get('apellidoMaterno')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <label>Edad:</label>
+  <input type="number" formControlName="edad" min="1" />
+  <div *ngIf="form.get('edad')?.errors?.['pattern'] && form.get('edad')?.touched">
+    <small>Solo números</small>
+  </div>
+  <div *ngIf="form.get('edad')?.errors?.['required'] && form.get('edad')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <label>Teléfono:</label>
+  <input formControlName="telefono" />
+  <div *ngIf="form.get('telefono')?.errors?.['pattern'] && form.get('telefono')?.touched">
+    <small>Debe contener 10 dígitos numéricos</small>
+  </div>
+  <div *ngIf="form.get('telefono')?.errors?.['required'] && form.get('telefono')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <label>Email:</label>
+  <input type="email" formControlName="email" />
+  <div *ngIf="form.get('email')?.errors?.['emailInvalido'] && form.get('email')?.touched">
+    <small>Email inválido</small>
+  </div>
+  <div *ngIf="form.get('email')?.errors?.['required'] && form.get('email')?.touched">
+    <small>Este campo es obligatorio</small>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Actualizar</button>
+</form>
+
+<div *ngIf="mensajeExito" class="exito">{{ mensajeExito }}</div>
